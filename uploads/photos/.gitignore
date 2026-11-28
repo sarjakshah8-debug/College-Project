@@ -1,0 +1,24 @@
+
+# Environment variables
+.env
+
+# Uploaded visitor photos
+/uploads/photos/*
+
+# Keep the upload directory in Git
+!/uploads/photos/.gitkeep
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
