@@ -37,12 +37,15 @@ try {
             continue;
         }
 
+<<<<<<< HEAD
 $fileOnDisk = dirname(__DIR__) . '/' . $photo['photo_path'];
 
 if (!is_file($fileOnDisk)) {
     continue;
 }
 
+=======
+>>>>>>> fd62840e7a47012fd66c0bb11bbc307b0b6b56eb
         $photos[] = [
             'id' => (int) $photo['id'],
             'photo_path' => $photo['photo_path'],

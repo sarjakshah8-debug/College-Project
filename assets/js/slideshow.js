@@ -42,6 +42,7 @@ function showPhoto() {
             `Photo ${currentIndex + 1} of ${photos.length}`;
     };
 
+<<<<<<< HEAD
     
 newImage.onerror = function () {
     console.error("Unable to load photo:", photo.id);
@@ -57,6 +58,16 @@ newImage.onerror = function () {
     showPhoto();
 };
 
+=======
+    newImage.onerror = function () {
+        slideImage.style.opacity = "1";
+        currentIndex = (currentIndex + 1) % photos.length;
+        showPhoto();
+    };
+
+    newImage.src = photo.photo_path;
+}
+>>>>>>> fd62840e7a47012fd66c0bb11bbc307b0b6b56eb
 
 // Move to the next photo
 function showNextPhoto() {
