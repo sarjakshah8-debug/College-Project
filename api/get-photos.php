@@ -1,11 +1,13 @@
 
 <?php
+
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate');
 
 require_once __DIR__ . '/../config/database.php';
 
 try {
+
     $database = new Database();
     $conn = $database->connect();
 
@@ -27,25 +29,23 @@ try {
 
     $photos = [];
 
-    while ($photo = $stmt->fetch()) {
+    while ($photo = $stmt->fetch(PDO::FETCH_ASSOC)) {
 
-        // Only serve files created by our upload system
+        // Validate uploaded photo path
         if (!preg_match(
-            '#^uploads/photos/[a-f0-9]{32}\.(jpg|png|webp)$#',
+            '#^uploads/photos/[a-f0-9]{32}\.(jpg|png|webp)$#i',
             $photo['photo_path']
         )) {
             continue;
         }
 
-<<<<<<< HEAD
-$fileOnDisk = dirname(__DIR__) . '/' . $photo['photo_path'];
+        // Check whether the image exists
+        $fileOnDisk = dirname(__DIR__) . '/' . $photo['photo_path'];
 
-if (!is_file($fileOnDisk)) {
-    continue;
-}
+        if (!is_file($fileOnDisk)) {
+            continue;
+        }
 
-=======
->>>>>>> fd62840e7a47012fd66c0bb11bbc307b0b6b56eb
         $photos[] = [
             'id' => (int) $photo['id'],
             'photo_path' => $photo['photo_path'],
